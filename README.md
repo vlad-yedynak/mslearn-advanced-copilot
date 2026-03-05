@@ -11,7 +11,153 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
-## 💪🏽 Exercise
+## � How to Run This Project
+
+### Option 1: Using GitHub Codespaces (Recommended)
+
+1. Click the "Open in GitHub Codespaces" badge above
+2. Wait for the dev container to build and start
+3. Run the application:
+   ```bash
+   uvicorn main:app --reload --host 0.0.0.0 --port 8000
+   ```
+4. Access the API documentation at `http://localhost:8000/docs`
+
+### Option 2: Local Development with Dev Container
+
+#### Prerequisites
+- [Docker](https://www.docker.com/products/docker-desktop) installed
+- [Visual Studio Code](https://code.visualstudio.com/) with the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+
+#### Steps
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/MicrosoftDocs/mslearn-advanced-copilot.git
+   cd mslearn-advanced-copilot
+   ```
+
+2. Open the project in VS Code:
+   ```bash
+   code .
+   ```
+
+3. When prompted, click "Reopen in Container" (or press `F1` and select "Dev Containers: Reopen in Container")
+
+4. Wait for the container to build. Then run the application:
+   ```bash
+   uvicorn main:app --reload --host 0.0.0.0 --port 8000
+   ```
+
+5. Access the API documentation at `http://localhost:8000/docs`
+
+### Option 3: Local Development without Docker
+
+#### Prerequisites
+- Python 3.10 or higher
+- pip (Python package installer)
+
+#### Steps
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/MicrosoftDocs/mslearn-advanced-copilot.git
+   cd mslearn-advanced-copilot
+   ```
+
+2. Create a virtual environment:
+   ```bash
+   python -m venv venv
+   ```
+
+3. Activate the virtual environment:
+   - On Windows:
+     ```bash
+     venv\Scripts\activate
+     ```
+   - On macOS/Linux:
+     ```bash
+     source venv/bin/activate
+     ```
+
+4. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+5. Run the application:
+   ```bash
+   uvicorn main:app --reload --host 0.0.0.0 --port 8000
+   ```
+
+6. Access the API documentation at `http://localhost:8000/docs`
+
+## 📚 API Endpoints
+
+Once the application is running, you can interact with the following endpoints:
+
+- **`GET /`** - Redirects to API documentation
+- **`GET /countries`** - Returns a list of all available countries
+- **`GET /countries/{country}/cities`** - Returns a list of cities for a specific country
+- **`GET /countries/{country}/{city}/{month}`** - Returns historical high and low temperatures for a specific city and month
+
+### Example Requests
+
+```bash
+# Get all countries
+curl http://localhost:8000/countries
+
+# Get cities in Spain
+curl http://localhost:8000/countries/Spain/cities
+
+# Get weather data for Seville in July
+curl http://localhost:8000/countries/Spain/Seville/July
+```
+
+## 🧪 Running Tests
+
+Run the test suite using pytest:
+
+```bash
+pytest
+```
+
+For verbose output:
+
+```bash
+pytest -v
+```
+
+To run a specific test file:
+
+```bash
+pytest test_main.py
+```
+
+## 📁 Project Structure
+
+```
+.
+├── main.py                 # FastAPI application entry point
+├── test_main.py           # Test suite
+├── weather.json           # Historical weather data
+├── requirements.txt       # Python dependencies
+├── pyproject.toml         # Project configuration
+├── .devcontainer/         # Dev container configuration
+├── .well-known/           # OpenAPI schema
+└── static/                # Static files
+```
+
+## 📊 Data Source
+
+Weather data is stored in `weather.json` and includes historical temperature information for various cities across:
+- England (London)
+- France (Paris)
+- Germany (Berlin)
+- Peru (Lima)
+- Portugal (Lisbon, Porto)
+- Italy (Montepulciano)
+- Spain (Seville)
+
+## �💪🏽 Exercise
 The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
 
 As with any implementation, this addition should include at least one test function to work with the pytest runner and test framework. 
